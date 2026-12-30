@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://bdktjr0mfdifm"]
+
+[ext_resource type="Script" uid="uid://7vfmphjfosjs" path="res://menus/credits.gd" id="1_jkw7x"]
+[ext_resource type="FontFile" uid="uid://b7s8i3v27phnr" path="res://Octuple_max/Octuple-max-demo.ttf" id="1_xlg2h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kb2a6"]
+bg_color = Color(0.5137255, 0.5686275, 0.9098039, 0.9529412)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p4n8n"]
+bg_color = Color(0.8, 0.39215687, 0.92941177, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eypum"]
+bg_color = Color(0.2901961, 0.32156864, 0.72156864, 0.91764706)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5dqnd"]
+bg_color = Color(0.5137255, 0.5686275, 0.9098039, 0.9529412)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gknjt"]
+bg_color = Color(0.8, 0.39215687, 0.92941177, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_epskm"]
+bg_color = Color(0.2901961, 0.32156864, 0.72156864, 0.91764706)
+
+[node name="Control" type="Control" unique_id=788191645]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jkw7x")
+
+[node name="Panel" type="Panel" parent="." unique_id=1070833572]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="." unique_id=837982540]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 416.0
+offset_top = 33.0
+offset_right = -364.0
+offset_bottom = -524.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_xlg2h")
+theme_override_font_sizes/font_size = 64
+text = "Credits"
+
+[node name="Label2" type="Label" parent="." unique_id=524625994]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 33.0
+offset_top = 124.0
+offset_right = -34.0
+offset_bottom = -91.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 27
+text = "State Machine - based on IcyEngine's Silksong Movement Tutorial
+Font - OctupleMax by Fernando Haro (DaFont.com)
+Music - ManicPanic1 (me :3)
+SFX - ManicPanic1
+Art/animation - ManicPanic1
+                                                          Special Thanks to:
+ @nunchaify, @originalh1ccup, @Fayoka, @kiokurash, and @turboceb in the Godot Discord for answering questions I've had and helping me through coding brick walls!"
+autowrap_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1804860977]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 374.0
+offset_top = -62.0
+offset_right = 374.0
+offset_bottom = -19.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+
+[node name="Back" type="Button" parent="HBoxContainer" unique_id=1901293678]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_kb2a6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_p4n8n")
+theme_override_styles/hover = SubResource("StyleBoxFlat_eypum")
+text = "Back to Main Menu"
+
+[node name="Button" type="Button" parent="HBoxContainer" unique_id=1812284423]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dqnd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gknjt")
+theme_override_styles/hover = SubResource("StyleBoxFlat_epskm")
+text = "Quit Game"
+
+[connection signal="pressed" from="HBoxContainer/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="HBoxContainer/Button" to="." method="_on_button_pressed"]
