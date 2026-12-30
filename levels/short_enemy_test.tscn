@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://dlpsfkejoqa8f"]
+
+[ext_resource type="Texture2D" uid="uid://cvlwgymn70j06" path="res://entities/test enemy close range/test enemy SHORT stand.png" id="1_537uh"]
+[ext_resource type="Texture2D" uid="uid://ci0u0oegl0k8l" path="res://entities/test enemy close range/test enemy SHORT run.png" id="2_00d0f"]
+[ext_resource type="Texture2D" uid="uid://d13ff8vkbstlt" path="res://entities/test enemy close range/test enemy SHORT attack wind up.png" id="3_xu4fs"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8upip"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_537uh")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_00d0f")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_xu4fs")
+}],
+"loop": 1,
+"name": &"wind-up",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3owqy"]
+size = Vector2(132, 376)
+
+[node name="short enemy test" type="RigidBody2D" unique_id=427268422]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1737751536]
+sprite_frames = SubResource("SpriteFrames_8upip")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=230075381]
+position = Vector2(-19, 34)
+shape = SubResource("RectangleShape2D_3owqy")
