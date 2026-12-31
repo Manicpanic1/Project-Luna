@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bxaqqldcfgpwt"]
 
 [ext_resource type="Script" uid="uid://dtpjonxboc6tr" path="res://entities/player.gd" id="1_wwqqy"]
+[ext_resource type="Texture2D" uid="uid://cdp63lf7k0vp6" path="res://sprites/luna test sprites air dash.png" id="2_hj0ki"]
 [ext_resource type="Texture2D" uid="uid://cfsjeadpsf6rq" path="res://sprites/luna_test_sprite_fall.png" id="2_j3vb1"]
 [ext_resource type="Texture2D" uid="uid://b5ka5ibiehj5b" path="res://sprites/luna_test_sprite_run.png" id="2_q012f"]
 [ext_resource type="Texture2D" uid="uid://5jpxc5llo1hr" path="res://sprites/luna_test_sprite_double_jump1.png" id="3_oprnr"]
@@ -25,6 +26,20 @@
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_b0kkn"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_hj0ki")
+}, {
+"duration": 0.25,
+"texture": ExtResource("4_dchgp")
+}, {
+"duration": 0.25,
+"texture": ExtResource("5_l5fcu")
+}],
+"loop": 0,
+"name": &"air_dash",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 0.75,
 "texture": ExtResource("4_dchgp")
@@ -158,8 +173,10 @@ script = ExtResource("1_wwqqy")
 position = Vector2(3.8240921, 3.0592732)
 scale = Vector2(0.158, 0.154)
 sprite_frames = SubResource("SpriteFrames_b0kkn")
-animation = &"idle"
+animation = &"air_dash"
 autoplay = "idle"
+frame = 2
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=898835300]
 position = Vector2(0.35373306, 6.883301)

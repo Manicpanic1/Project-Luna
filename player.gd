@@ -15,9 +15,9 @@ enum STATE {
 }
 
 
-const WALL_SNAP_RANGE : float = 360.0
-const WALL_SNAP_SPEED : float = 900.0
-const WALL_SNAP_UP_OFFSET : float = 95.0
+const WALL_SNAP_RANGE : = 425.0
+const WALL_SNAP_SPEED : = 1000.0
+const WALL_SNAP_UP_OFFSET : = 100.0
 const FALL_GRAVITY := 1500.0
 const FALL_VELOCITY := 600.0
 const WALK_VELOCITY := 300.0
@@ -27,7 +27,7 @@ const DOUBLE_JUMP_VELOCITY := -530.0
 const LEDGE_JUMP_VELOCITY := -500.0
 const WALL_SLIDE_GRAVITY := 300.0
 const WALL_SLIDE_VELOCITY := 500.0
-const WALL_JUMP_LENGTH := 75.0
+const WALL_JUMP_LENGTH := 95.0
 const WALL_JUMP_VELOCITY := -650.0
 const DASH_LENGTH := 230.0
 const DASH_VELOCITY := 725.0
@@ -104,7 +104,7 @@ func switch_state(to_state: STATE) -> void:
 
 			if hit:
 				is_wall_snapping = true
-				wall_snap_target = hit.position + hit.normal * 12.0 + Vector2(0.0, -WALL_SNAP_UP_OFFSET)
+				wall_snap_target = hit.position + hit.normal * 11.0 + Vector2(0.0, -WALL_SNAP_UP_OFFSET)
 			else:
 				is_wall_snapping = false
 			velocity.y = WALL_JUMP_VELOCITY
@@ -143,6 +143,7 @@ func switch_state(to_state: STATE) -> void:
 
 func process_state(delta: float) -> void:
 	match active_state:
+
 		STATE.FALL:
 			velocity.y = move_toward(velocity.y, FALL_VELOCITY, FALL_GRAVITY * delta)
 			handle_movement()
